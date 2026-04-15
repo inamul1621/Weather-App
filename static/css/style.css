@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 50%, #6c5ce7 100%);
+    min-height: 100vh;
+    transition: background 0.5s ease;
+}
+
+body.dark {
+    background: linear-gradient(135deg, #2d3436 0%, #636e72 50%, #b2bec3 100%);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#citySearch {
+    padding: 15px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    width: 250px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 25px;
+    background: rgb(5, 78, 161);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+}
+
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255,255,255,0.3);
+    border-top: 5px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.error {
+    background: rgba(0, 0, 0, 0.1);
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    margin: 20px 0;
+}
+
+.glass-card {
+    background: rgba(255, 231, 231, 0.863);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 20px 0;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.current-weather {
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto 30px;
+}
+
+.location h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.temp-container {
+    font-size: 4rem;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.weather-icon img {
+    width: 120px;
+    height: 120px;
+}
+
+.details p {
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .charts {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.chart-container {
+    height: 300px;
+    width: 100%;
+}
+
+.forecast h3, .history h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.forecast-card {
+    background: rgb(70, 179, 201);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-5px);
+}
+
+.forecast-card img {
+    width: 60px;
+    height: 60px;
+}
+
+.history ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.history li {
+    background: rgba(255, 251, 251, 0.856);
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.history li:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+@media (max-width: 768px) {
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    #citySearch {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .temp-container {
+        font-size: 3rem;
+    }
+    
+    .charts {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.sunny { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff8a80 100%); }
+.rainy { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #ffecd2 100%); }
+.cloudy { background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 50%, #667eea 100%); }
+.dark-mode { background: linear-gradient(135deg, #434343 0%, #000000 50%, #434343 100%); }
